@@ -4,269 +4,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CHICKSTER</title>
+    <title>CHICKSTER | قريباً الافتتاح</title>
 
-    <!-- Google Fonts Arabic -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome Icons 6.4.2 (jsDelivr CDN) -->
+    <!-- Font Awesome Icons 6.4.2 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css">
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="Assets/Fav.svg">
 
-    <!-- App Styles -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #DC2626;
+            --primary-dark: #B91C1C;
+            --dark: #1E1E24;
+            --dark-surface: #2A2A32;
+            --bg-light: #F6F7F9;
+            --white: #FFFFFF;
+            --gray-400: #9CA3AF;
+            --gray-600: #6B7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle ambient glow */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 380px;
+            height: 380px;
+            background: var(--primary);
+            top: -120px;
+            right: -100px;
+        }
+
+        body::after {
+            width: 320px;
+            height: 320px;
+            background: #EF4444;
+            bottom: -100px;
+            left: -80px;
+        }
+
+        .opening-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid #E5E7EB;
+            border-radius: 28px;
+            padding: 48px 32px;
+            text-align: center;
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo-wrap {
+            margin-bottom: 28px;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(220, 38, 38, 0.08);
+            color: var(--primary);
+            border: 1px solid rgba(220, 38, 38, 0.22);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.25);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.25);
+                opacity: 0.7;
+            }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .en-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: var(--gray-600);
+            font-size: 1.05rem;
+            line-height: 1.75;
+            max-width: 420px;
+            margin: 0 auto 32px;
+        }
+
+        .features-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-light);
+            border: 1px solid #E5E7EB;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .feature-pill i {
+            color: var(--primary);
+        }
+
+        .footer-note {
+            position: relative;
+            z-index: 1;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        @media (max-width: 480px) {
+            .opening-card {
+                padding: 36px 22px;
+                border-radius: 22px;
+            }
+
+            .logo-img {
+                height: 44px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
-    <!-- 1. Sticky Header -->
-    <header class="app-header">
-        <div class="header-container">
-            <div class="brand">
-                <div class="brand-logo-wrap">
-                    <img src="Assets/Logo-wide.svg" alt="CHICKSTER" class="brand-logo-img">
-                </div>
-
-            </div>
-
-            <div class="search-bar-container" id="search-container">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="search-input" placeholder="ابحث عن أكلة بتحبها..." autocomplete="off">
-                <button class="clear-search-btn" id="clear-search"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-
-            <div class="header-actions">
-                <button class="header-action-btn search-toggle-btn" id="search-toggle-btn" aria-label="بحث">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-                <button class="header-cart-btn" onclick="toggleCart(true)" aria-label="عرض السلة">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="header-cart-badge" id="header-cart-count">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <div class="main-wrapper">
-        <!-- 2. Hero Banner Slider -->
-        <section class="hero-section">
-            <div class="swiper hero-swiper">
-                <div class="swiper-wrapper">
-                    <!-- Slide 1 -->
-                    <div class="swiper-slide hero-slide slide-2">
-                        <div class="hero-content">
-                            <span class="hero-badge offer-badge"><i class="fa-solid fa-tag"></i> وجبات عائلية</span>
-                            <h2>وجبة كرسبي 10 قطع</h2>
-                            <p>دجاج كرسبي مقرمش مع بطاطا كبيرة، ثوم وكولسلو طازج.</p>
-                            <button class="hero-cta" onclick="filterAndScroll('meals')">
-                                اكتشف الوجبة <i class="fa-solid fa-arrow-left"></i>
-                            </button>
-                        </div>
-                        <div class="hero-image-wrapper">
-                            <img src="https://i.pinimg.com/736x/21/32/aa/2132aa29fc898b0546777f89d2a9251c.jpg"
-                                alt="وجبات كرسبي" loading="lazy">
-                        </div>
-                    </div>
-                    <!-- Slide 3 -->
-                    <div class="swiper-slide hero-slide slide-3">
-                        <div class="hero-content">
-                            <span class="hero-badge new-badge"><i class="fa-solid fa-star"></i> ساندويشات طازجة</span>
-                            <h2>سندويش دجاج فحم كبير</h2>
-                            <p>دجاج مشوي فحم طازج مع صلصة الثوم المميزة والمخلل.</p>
-                            <button class="hero-cta" onclick="filterAndScroll('sandwiches')">
-                                تصفح الساندويشات <i class="fa-solid fa-arrow-left"></i>
-                            </button>
-                        </div>
-                        <div class="hero-image-wrapper">
-                            <img src="https://i.ibb.co/mCW2zT1z/sandwiches.webp" alt="ساندويشات دجاج" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </section>
-
-        <!-- 3. Featured Items Slider -->
-        <section class="section-container featured-section">
-            <div class="section-header">
-                <div class="section-title">
-                    <span class="subtitle">توصيات الشيف</span>
-                    <h2>🔥 الأصناف المميزة</h2>
-                </div>
-                <div class="swiper-nav-buttons">
-                    <button class="swiper-button-prev-custom" id="featured-prev"><i
-                            class="fa-solid fa-chevron-right"></i></button>
-                    <button class="swiper-button-next-custom" id="featured-next"><i
-                            class="fa-solid fa-chevron-left"></i></button>
-                </div>
-            </div>
-
-            <div class="swiper featured-swiper">
-                <div class="swiper-wrapper" id="featured-items-wrapper">
-                    <!-- Dynamic Featured Items Loaded via JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Categories Navigation Chips -->
-        <section class="categories-wrapper">
-            <div class="categories-inner" id="category-chips">
-                <button class="chip active" data-filter="all">
-                    <span class="chip-icon">🔥</span>
-                    <span class="chip-text">جميع الأصناف</span>
-                </button>
-                <button class="chip" data-filter="sandwiches">
-                    <span class="chip-icon">🍔</span>
-                    <span class="chip-text">ساندويشات</span>
-                </button>
-                <button class="chip" data-filter="meals">
-                    <span class="chip-icon">🍟</span>
-                    <span class="chip-text">الوجبات والكومبو</span>
-                </button>
-                <button class="chip" data-filter="appetizers">
-                    <span class="chip-icon">🥗</span>
-                    <span class="chip-text">المقبلات والبطاطا</span>
-                </button>
-                <button class="chip" data-filter="drinks">
-                    <span class="chip-icon">🥤</span>
-                    <span class="chip-text">المشروبات</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- 5. Product Grid -->
-        <section class="section-container menu-section">
-            <div class="menu-header">
-                <h3 id="current-category-title">جميع الأصناف</h3>
-                <span class="item-count-label" id="menu-item-count">0 صنف</span>
-            </div>
-
-            <main class="product-grid" id="menu-grid">
-                <!-- Dynamic Items Loaded via JS -->
-            </main>
-        </section>
-    </div>
-
-    <!-- 6. Floating Cart Button -->
-    <div class="floating-cart" id="floating-cart" onclick="toggleCart(true)">
-        <div class="cart-left">
-            <div class="cart-icon-box">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <div class="cart-count" id="cart-count-badge">0</div>
-            </div>
-            <div class="cart-text-group">
-                <span class="cart-label">سلة الطلبات</span>
-                <span class="cart-sublabel">اضغط لمراجعة طلبك</span>
-            </div>
-        </div>
-        <div class="cart-right">
-            <div class="cart-total" id="cart-total-badge">0 L.L</div>
-            <span class="checkout-arrow"><i class="fa-solid fa-chevron-up"></i></span>
-        </div>
-    </div>
-
-    <!-- Backdrop Overlay -->
-    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
-
-    <!-- 7. Cart Bottom Sheet / Modal -->
-    <div class="bottom-sheet" id="cart-sheet">
-        <div class="sheet-drag-handle"></div>
-        <div class="sheet-header">
-            <div class="sheet-title-group">
-                <h2>🛒 تفاصيل الطلب</h2>
-                <span class="cart-item-summary" id="cart-summary-text">0 أصناف مختارة</span>
-            </div>
-            <button class="close-btn" onclick="toggleCart(false)" aria-label="إغلاق السلة">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+    <main class="opening-card">
+        <div class="logo-wrap">
+            <img src="Assets/Logo-wide.svg" alt="CHICKSTER" class="logo-img">
         </div>
 
-        <div class="cart-body">
-            <div class="cart-items" id="cart-items-container">
-                <!-- Cart items dynamically rendered here -->
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>قريباً جداً</span>
+        </div>
+
+        <h1>نستعد للافتتاح قريباً</h1>
+        <p class="en-title">Opening Soon</p>
+
+        <p class="description">
+            نعمل على تجهيز أشهى وجبات الدجاج المقرمش والمشوي على الفحم لتصلكم بأفضل جودة وطعم لا يُنسى.
+        </p>
+
+        <div class="features-row">
+            <div class="feature-pill">
+                <i class="fa-solid fa-fire"></i>
+                <span>دجاج طازج يومياً</span>
             </div>
-
-            <!-- Receipt Summary -->
-            <div class="order-receipt" id="order-receipt">
-                <div class="receipt-header">
-                    <span><i class="fa-solid fa-receipt"></i> ملخص الحساب</span>
-                </div>
-                <div class="receipt-row">
-                    <span>الاسم:</span>
-                    <span id="receipt-customer-name" style="font-weight:700; color:var(--dark);">غير محدد</span>
-                </div>
-                <div class="receipt-row">
-                    <span>الموقع / العنوان:</span>
-                    <span id="receipt-customer-location" style="font-weight:700; color:var(--dark);">غير محدد</span>
-                </div>
-                <div class="receipt-row">
-                    <span>الملاحظات:</span>
-                    <span id="receipt-customer-notes" style="font-weight:700; color:var(--dark);">لا يوجد</span>
-                </div>
-                <div class="receipt-row">
-                    <span>المجموع الفرعي</span>
-                    <span id="receipt-subtotal">0 L.L</span>
-                </div>
-                <div class="receipt-row">
-                    <span>الخدمة والتوصيل</span>
-                    <span id="receipt-tax">عند الاستلام</span>
-                </div>
-                <div class="receipt-row total-row">
-                    <span>المجموع التقديري</span>
-                    <span id="receipt-total">0 L.L</span>
-                </div>
-            </div>
-
-            <!-- Checkout Form -->
-            <div class="checkout-form">
-                <h4><i class="fa-solid fa-user-check"></i> بيانات الزبون</h4>
-                <div class="form-group">
-                    <i class="fa-regular fa-user input-icon"></i>
-                    <input type="text" id="customer-name" placeholder="الاسم (مثال: أحمد)" required>
-                </div>
-                <div class="form-group">
-                    <i class="fa-solid fa-location-dot input-icon"></i>
-                    <input type="text" id="customer-address" placeholder="الموقع / العنوان (مثال: صيدا، شارع الميناء)"
-                        required>
-                </div>
-                <div class="form-group">
-                    <i class="fa-regular fa-comment-dots input-icon"></i>
-                    <textarea id="customer-notes"
-                        placeholder="ملاحظات خاصة (مثال: بدون ثوم، خبز محمر زياده...)"></textarea>
-                </div>
-
-                <!-- 10. WhatsApp Checkout Button -->
-                <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <div class="btn-wa-text">
-                        <span>أرسل الطلب عبر واتساب</span>
-                        <small id="checkout-total-display">0 L.L</small>
-                    </div>
-                    <i class="fa-solid fa-paper-plane send-arrow"></i>
-                </button>
+            <div class="feature-pill">
+                <i class="fa-solid fa-bolt"></i>
+                <span>توصيل سريع</span>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- 8. Product Details Modal -->
-    <div class="product-modal" id="product-modal">
-        <button class="modal-close-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-content-wrapper" id="modal-content">
-            <!-- Dynamic Modal Content rendered via JS -->
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <script src="app.js"></script>
+    <footer class="footer-note">
+        &copy; 2026 CHICKSTER. جميع الحقوق محفوظة.
+    </footer>
 </body>
 
 </html>

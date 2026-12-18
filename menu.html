@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CHICKSTER</title>
+
+    <!-- Google Fonts Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons 6.4.2 (jsDelivr CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="Assets/Fav.svg">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. Sticky Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo-wrap">
+                    <img src="Assets/Logo-wide.svg" alt="CHICKSTER" class="brand-logo-img">
+                </div>
+
+            </div>
+
+            <div class="search-bar-container" id="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="ابحث عن أكلة بتحبها..." autocomplete="off">
+                <button class="clear-search-btn" id="clear-search"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <button class="header-action-btn search-toggle-btn" id="search-toggle-btn" aria-label="بحث">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="header-cart-btn" onclick="toggleCart(true)" aria-label="عرض السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="header-cart-badge" id="header-cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <!-- 2. Hero Banner Slider -->
+        <section class="hero-section">
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide hero-slide slide-2">
+                        <div class="hero-content">
+                            <span class="hero-badge offer-badge"><i class="fa-solid fa-tag"></i> وجبات عائلية</span>
+                            <h2>وجبة كرسبي 10 قطع</h2>
+                            <p>دجاج كرسبي مقرمش مع بطاطا كبيرة، ثوم وكولسلو طازج.</p>
+                            <button class="hero-cta" onclick="filterAndScroll('meals')">
+                                اكتشف الوجبة <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <img src="https://i.pinimg.com/736x/21/32/aa/2132aa29fc898b0546777f89d2a9251c.jpg"
+                                alt="وجبات كرسبي" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide hero-slide slide-3">
+                        <div class="hero-content">
+                            <span class="hero-badge new-badge"><i class="fa-solid fa-star"></i> ساندويشات طازجة</span>
+                            <h2>سندويش دجاج فحم كبير</h2>
+                            <p>دجاج مشوي فحم طازج مع صلصة الثوم المميزة والمخلل.</p>
+                            <button class="hero-cta" onclick="filterAndScroll('sandwiches')">
+                                تصفح الساندويشات <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <img src="https://i.ibb.co/mCW2zT1z/sandwiches.webp" alt="ساندويشات دجاج" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Items Slider -->
+        <section class="section-container featured-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="subtitle">توصيات الشيف</span>
+                    <h2>🔥 الأصناف المميزة</h2>
+                </div>
+                <div class="swiper-nav-buttons">
+                    <button class="swiper-button-prev-custom" id="featured-prev"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                    <button class="swiper-button-next-custom" id="featured-next"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                </div>
+            </div>
+
+            <div class="swiper featured-swiper">
+                <div class="swiper-wrapper" id="featured-items-wrapper">
+                    <!-- Dynamic Featured Items Loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Categories Navigation Chips -->
+        <section class="categories-wrapper">
+            <div class="categories-inner" id="category-chips">
+                <button class="chip active" data-filter="all">
+                    <span class="chip-icon">🔥</span>
+                    <span class="chip-text">جميع الأصناف</span>
+                </button>
+                <button class="chip" data-filter="sandwiches">
+                    <span class="chip-icon">🍔</span>
+                    <span class="chip-text">ساندويشات</span>
+                </button>
+                <button class="chip" data-filter="meals">
+                    <span class="chip-icon">🍟</span>
+                    <span class="chip-text">الوجبات والكومبو</span>
+                </button>
+                <button class="chip" data-filter="appetizers">
+                    <span class="chip-icon">🥗</span>
+                    <span class="chip-text">المقبلات والبطاطا</span>
+                </button>
+                <button class="chip" data-filter="drinks">
+                    <span class="chip-icon">🥤</span>
+                    <span class="chip-text">المشروبات</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. Product Grid -->
+        <section class="section-container menu-section">
+            <div class="menu-header">
+                <h3 id="current-category-title">جميع الأصناف</h3>
+                <span class="item-count-label" id="menu-item-count">0 صنف</span>
+            </div>
+
+            <main class="product-grid" id="menu-grid">
+                <!-- Dynamic Items Loaded via JS -->
+            </main>
+        </section>
+    </div>
+
+    <!-- 6. Floating Cart Button -->
+    <div class="floating-cart" id="floating-cart" onclick="toggleCart(true)">
+        <div class="cart-left">
+            <div class="cart-icon-box">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div class="cart-count" id="cart-count-badge">0</div>
+            </div>
+            <div class="cart-text-group">
+                <span class="cart-label">سلة الطلبات</span>
+                <span class="cart-sublabel">اضغط لمراجعة طلبك</span>
+            </div>
+        </div>
+        <div class="cart-right">
+            <div class="cart-total" id="cart-total-badge">0 L.L</div>
+            <span class="checkout-arrow"><i class="fa-solid fa-chevron-up"></i></span>
+        </div>
+    </div>
+
+    <!-- Backdrop Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+    <!-- 7. Cart Bottom Sheet / Modal -->
+    <div class="bottom-sheet" id="cart-sheet">
+        <div class="sheet-drag-handle"></div>
+        <div class="sheet-header">
+            <div class="sheet-title-group">
+                <h2>🛒 تفاصيل الطلب</h2>
+                <span class="cart-item-summary" id="cart-summary-text">0 أصناف مختارة</span>
+            </div>
+            <button class="close-btn" onclick="toggleCart(false)" aria-label="إغلاق السلة">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-body">
+            <div class="cart-items" id="cart-items-container">
+                <!-- Cart items dynamically rendered here -->
+            </div>
+
+            <!-- Receipt Summary -->
+            <div class="order-receipt" id="order-receipt">
+                <div class="receipt-header">
+                    <span><i class="fa-solid fa-receipt"></i> ملخص الحساب</span>
+                </div>
+                <div class="receipt-row">
+                    <span>الاسم:</span>
+                    <span id="receipt-customer-name" style="font-weight:700; color:var(--dark);">غير محدد</span>
+                </div>
+                <div class="receipt-row">
+                    <span>الموقع / العنوان:</span>
+                    <span id="receipt-customer-location" style="font-weight:700; color:var(--dark);">غير محدد</span>
+                </div>
+                <div class="receipt-row">
+                    <span>الملاحظات:</span>
+                    <span id="receipt-customer-notes" style="font-weight:700; color:var(--dark);">لا يوجد</span>
+                </div>
+                <div class="receipt-row">
+                    <span>المجموع الفرعي</span>
+                    <span id="receipt-subtotal">0 L.L</span>
+                </div>
+                <div class="receipt-row">
+                    <span>الخدمة والتوصيل</span>
+                    <span id="receipt-tax">عند الاستلام</span>
+                </div>
+                <div class="receipt-row total-row">
+                    <span>المجموع التقديري</span>
+                    <span id="receipt-total">0 L.L</span>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <h4><i class="fa-solid fa-user-check"></i> بيانات الزبون</h4>
+                <div class="form-group">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" id="customer-name" placeholder="الاسم (مثال: أحمد)" required>
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-location-dot input-icon"></i>
+                    <input type="text" id="customer-address" placeholder="الموقع / العنوان (مثال: صيدا، شارع الميناء)"
+                        required>
+                </div>
+                <div class="form-group">
+                    <i class="fa-regular fa-comment-dots input-icon"></i>
+                    <textarea id="customer-notes"
+                        placeholder="ملاحظات خاصة (مثال: بدون ثوم، خبز محمر زياده...)"></textarea>
+                </div>
+
+                <!-- 10. WhatsApp Checkout Button -->
+                <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div class="btn-wa-text">
+                        <span>أرسل الطلب عبر واتساب</span>
+                        <small id="checkout-total-display">0 L.L</small>
+                    </div>
+                    <i class="fa-solid fa-paper-plane send-arrow"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Product Details Modal -->
+    <div class="product-modal" id="product-modal">
+        <button class="modal-close-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-content-wrapper" id="modal-content">
+            <!-- Dynamic Modal Content rendered via JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
